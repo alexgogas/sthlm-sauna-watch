@@ -21,8 +21,9 @@ GitHub Actions: watch.yml
 Claude + sthlm-sauna skill ── gh CLI ──▶ WATCHES variable (add / list / remove watches)
 ```
 
-- **Trigger:** cron-job.org calls GitHub's `workflow_dispatch` API every 5 minutes. GitHub's own
-  `schedule` stays in the workflow as a fallback, but in practice fires only every few hours.
+- **Trigger:** cron-job.org calls GitHub's `workflow_dispatch` API every 5 minutes. The workflow
+  has no GitHub `schedule`: it fires only every few hours, and GitHub switches scheduled
+  workflows off after 60 days without commits.
 - **Watch list:** the `WATCHES` repository variable (private). If it isn't set, `watches.yml` is used.
 - **Check interval:** each run exits early unless `check_every_minutes` (default 15) has passed
   since the last check.
@@ -57,7 +58,8 @@ starting the workflow every 5 minutes through GitHub's API.
 
 1. **GitHub token:** github.com → Settings → Developer settings → Personal access tokens →
    *Fine-grained tokens* → *Generate new token*.
-   - Name: `sauna cron`. Expiration: up to a year (set a reminder to renew it).
+   - Name: `sauna cron`. Expiration: GitHub defaults to **30 days**, so pick the longest
+     option it offers (a custom date up to a year ahead) and set a reminder to renew it.
    - Repository access: *Only select repositories* → `sthlm-sauna-watch`.
    - Permissions → Repository permissions → **Actions: Read and write**. Nothing else.
    - Generate and copy the token. It can only start and read this repo's workflows.
@@ -93,10 +95,8 @@ watches for you. It edits the `WATCHES` variable with the `gh` CLI, so this need
 Claude session that can run commands on a machine where `gh` is logged in.
 
 ## Notes
-- GitHub disables workflows in public repos after 60 days with no commits. The
-  cron-job.org job then fails (you get its failure email): click "Enable workflow" in
-  the Actions tab.
-- When the token expires, cron-job.org starts failing too: create a new token and
-  paste it into the job's Authorization header.
+- When the token expires, cron-job.org starts failing (you get its failure email) and
+  may switch the job off. Create a new token, paste it into the job's Authorization
+  header, and re-enable the job if needed. GitHub also emails you before a token expires.
 - Session IDs: 1793 Mixbastu, 1792 Dambastu, 1786 Herrbastu, 25382 Yoga & Sauna,
   78381 Aufguss, 87268 Allmänhetens pass.

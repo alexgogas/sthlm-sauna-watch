@@ -1,11 +1,9 @@
 name: Sauna watch
 
 on:
-  # GitHub's scheduler is best-effort and in practice fires only every few hours,
-  # so an external cron (cron-job.org, see README) triggers workflow_dispatch
-  # every 5 min. The schedule stays as a fallback.
-  schedule:
-    - cron: "*/5 * * * *"
+  # Triggered every 5 min by cron-job.org (see README), not by `schedule`:
+  # GitHub's scheduler fires only every few hours, and GitHub disables
+  # scheduled workflows in public repos after 60 days without commits.
   workflow_dispatch:         # external cron + "Run workflow" button
 
 permissions:
